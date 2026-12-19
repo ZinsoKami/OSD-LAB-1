@@ -1,0 +1,17 @@
+# Build directories
+build/
+cmake-build-*/
+
+# Compiled files
+*.o
+*.obj
+*.exe
+*.out
+
+# Local settings
+CMakeUserPresets.json
+.vscode/
+
+# Temporary files
+*.log
+*.tmp
