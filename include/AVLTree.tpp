@@ -13,7 +13,7 @@ std::size_t AVLTree<T>::getSize() const noexcept {
 
 template<typename T>
 int AVLTree<T>::getHeight() const noexcept {
-    return root == nullptr ? 0 : root->height;
+    return getNodeHeight(root);
 }
 
 template<typename T>
@@ -98,4 +98,79 @@ AVLTree<T>& AVLTree<T>::operator=(AVLTree&& other) noexcept {
         swap(other);
     }
     return *this;
+}
+
+template<typename T>
+void AVLTree<T>::validateValue(const T& value) {
+    if constexpr (std::is_floating_point_v<T>) {
+        if (std::isnan(value)) {
+            throw std::invalid_argument("NaN cannot be used as a tree key");
+        }
+    }
+}
+
+template<typename T>
+const typename AVLTree<T>::Node* AVLTree<T>::findNode(const T& value) const {
+    validateValue(value);
+    const Node* current = root;
+
+    while (current != nullptr) {
+        if (value < current->value) {
+            current = current->left;
+        } else if (current->value < value) {
+            current = current->right;
+        } else {
+            return current;
+        }
+    }
+
+    return nullptr;
+}
+
+template<typename T>
+bool AVLTree<T>::contains(const T& value) const {
+    return findNode(value) != nullptr;
+}
+
+template<typename T>
+int AVLTree<T>::getNodeHeight(const Node* node) noexcept {
+    return node == nullptr ? 0 : node->height;
+}
+
+template<typename T>
+void AVLTree<T>::updateHeight(Node* node) noexcept {
+    node->height = 1 + std::max(getNodeHeight(node->left), getNodeHeight(node->right));
+}
+
+template<typename T>
+bool AVLTree<T>::insertNode(Node*& node, const T& value) {
+    if (node == nullptr) {
+        node = new Node(value);
+        return true;
+    }
+
+    bool inserted;
+    if (value < node->value) {
+        inserted = insertNode(node->left, value);
+    } else if (node->value < value) {
+        inserted = insertNode(node->right, value);
+    } else {
+        return false;
+    }
+
+    // На обратном пути пересчитываем высоты только изменённых поддеревьев.
+    if (inserted) {
+        updateHeight(node);
+    }
+    return inserted;
+}
+
+template<typename T>
+bool AVLTree<T>::insert(const T& value) {
+    validateValue(value);
+    if (!insertNode(root, value)) {
+        return false;
+    }
+    ++size;
+    return true;
 }

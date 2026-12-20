@@ -1,6 +1,10 @@
 #pragma once
 
+#include <algorithm>
+#include <cmath>
 #include <cstddef>
+#include <stdexcept>
+#include <type_traits>
 #include <utility>
 
 template<typename T>
@@ -21,6 +25,12 @@ private:
     static void destroyTree(Node* node) noexcept;
     static Node* copyTree(const Node* node);
 
+    static void validateValue(const T& value);
+    static int getNodeHeight(const Node* node) noexcept;
+    static void updateHeight(Node* node) noexcept;
+    static bool insertNode(Node*& node, const T& value);
+    const Node* findNode(const T& value) const;
+
 public:
     AVLTree() noexcept;
     AVLTree(const AVLTree& other);
@@ -30,6 +40,9 @@ public:
     AVLTree& operator=(const AVLTree& other);
     AVLTree& operator=(AVLTree&& other) noexcept;
     void swap(AVLTree& other) noexcept;
+
+    bool contains(const T& value) const;
+    bool insert(const T& value);
 
     std::size_t getSize() const noexcept;
     int getHeight() const noexcept;
