@@ -17,15 +17,20 @@ private:
     Node* root;
     std::size_t size;
 
+    static void destroyTree(Node* node) noexcept;
+    static Node* copyTree(const Node* node);
+
 public:
     AVLTree() noexcept;
+    AVLTree(const AVLTree& other);
+    ~AVLTree() noexcept;
 
-    // Запрещаем поверхностное копирование до реализации глубокой копии.
-    AVLTree(const AVLTree&) = delete;
+    // Присваивание реализуем отдельно через swap.
     AVLTree& operator=(const AVLTree&) = delete;
 
     std::size_t getSize() const noexcept;
     int getHeight() const noexcept;
+    void clear() noexcept;
     bool isEmpty() const noexcept;
 };
 
