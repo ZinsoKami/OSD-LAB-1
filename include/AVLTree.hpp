@@ -1,6 +1,7 @@
 #pragma once
 
 #include <cstddef>
+#include <utility>
 
 template<typename T>
 class AVLTree {
@@ -23,10 +24,12 @@ private:
 public:
     AVLTree() noexcept;
     AVLTree(const AVLTree& other);
+    AVLTree(AVLTree&& other) noexcept;
     ~AVLTree() noexcept;
 
-    // Присваивание реализуем отдельно через swap.
-    AVLTree& operator=(const AVLTree&) = delete;
+    AVLTree& operator=(const AVLTree& other);
+    AVLTree& operator=(AVLTree&& other) noexcept;
+    void swap(AVLTree& other) noexcept;
 
     std::size_t getSize() const noexcept;
     int getHeight() const noexcept;

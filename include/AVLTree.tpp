@@ -69,3 +69,33 @@ typename AVLTree<T>::Node* AVLTree<T>::copyTree(const Node* node) {
 template<typename T>
 AVLTree<T>::AVLTree(const AVLTree& other)
     : root(copyTree(other.root)), size(other.size) {}
+
+template<typename T>
+void AVLTree<T>::swap(AVLTree& other) noexcept {
+    std::swap(root, other.root);
+    std::swap(size, other.size);
+}
+
+template<typename T>
+AVLTree<T>& AVLTree<T>::operator=(const AVLTree& other) {
+    if (this != &other) {
+        AVLTree temp(other);
+        swap(temp);
+    }
+    return *this;
+}
+
+template<typename T>
+AVLTree<T>::AVLTree(AVLTree&& other) noexcept
+    : AVLTree() {
+    swap(other);
+}
+
+template<typename T>
+AVLTree<T>& AVLTree<T>::operator=(AVLTree&& other) noexcept {
+    if (this != &other) {
+        clear();
+        swap(other);
+    }
+    return *this;
+}
