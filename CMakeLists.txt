@@ -1,9 +1,12 @@
 cmake_minimum_required(VERSION 3.16)
 project(Lab1 LANGUAGES CXX)
 
+add_library(student src/Student.cpp)
+target_include_directories(student PUBLIC include)
+target_compile_features(student PUBLIC cxx_std_17)
+
 add_executable(lab1 src/main.cpp)
-target_include_directories(lab1 PRIVATE include)
-target_compile_features(lab1 PRIVATE cxx_std_17)
+target_link_libraries(lab1 PRIVATE student)
 
 include(CTest)
 if(BUILD_TESTING)
@@ -18,4 +21,8 @@ if(BUILD_TESTING)
     target_include_directories(set_tests PRIVATE include)
     target_compile_features(set_tests PRIVATE cxx_std_17)
     add_test(NAME set.basic_and_operations COMMAND set_tests)
+
+    add_executable(student_tests tests/StudentTests.cpp)
+    target_link_libraries(student_tests PRIVATE student)
+    add_test(NAME student.basic COMMAND student_tests)
 endif()
