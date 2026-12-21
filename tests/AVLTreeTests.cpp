@@ -242,6 +242,16 @@ void subtrees() {
     verify(branch, {2,4,6});
 }
 
+template<typename T>
+void expectInvalidTree(const std::string& text) {
+    try {
+        AVLTree<T>::fromString(text);
+    } catch (const std::invalid_argument&) {
+        return;
+    }
+    CHECK(false);
+}
+
 void serialization() {
     Tree t;
     CHECK(t.toString() == "#");
@@ -272,6 +282,26 @@ void serialization() {
     std::istringstream input(numbers.toString());
     double restored = 0;
     CHECK((input >> restored) && restored == x);
+
+    CHECK(Tree::fromString(" # ").isEmpty());
+    Tree copy = Tree::fromString(t.toString());
+    verify(copy, {2,4,6,8,12});
+    CHECK(copy.toString() == t.toString());
+    CHECK(Tree::fromString(" -2\n#  0 # # ").toString() == right.toString());
+    CHECK(AVLTree<std::string>::fromString(words.toString()).toString() == words.toString());
+    CHECK(AVLTree<char>::fromString(symbol.toString()).contains('#'));
+    numbers.insert(INFINITY);
+    numbers.insert(-INFINITY);
+    CHECK(AVLTree<double>::fromString(numbers.toString()).toString() == numbers.toString());
+
+    for (auto text : {"", "# #", "1 #", "1 ##", "1x # #", "1 1 # # #",
+                      "8 4 # 9 # # 12 # #", "1 # 2 # 3 # #", "8 4 # # 12 # "}) {
+        expectInvalidTree<int>(text);
+    }
+    expectInvalidTree<std::string>(R"("open # #)");
+    expectInvalidTree<std::string>(R"("bad\q" # #)");
+    expectInvalidTree<char>(R"("ab" # #)");
+    expectInvalidTree<unsigned>("-1 # #");
 }
 
 int main(int argc, char** argv) {
