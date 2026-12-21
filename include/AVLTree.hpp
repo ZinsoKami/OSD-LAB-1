@@ -5,6 +5,7 @@
 #include <cstddef>
 #include <stdexcept>
 #include <string>
+#include <string_view>
 #include <type_traits>
 #include <utility>
 
@@ -40,7 +41,8 @@ private:
     const Node* findNode(const T& value) const;
 
     template<typename Visitor>
-    static void visitBranch(const Node* node, std::string& path, Visitor& visit);
+    static void visitBranch(const Node* node, std::string_view steps,
+                            std::string& path, Visitor& visit);
 
 public:
     AVLTree() noexcept;
@@ -56,9 +58,23 @@ public:
     bool insert(const T& value);
     bool remove(const T& value);
 
+    // Порядок задаётся перестановкой К, Л, П. Во время обхода дерево не изменяем.
+    template<typename Visitor>
+    void traverse(std::string_view order, Visitor visit) const;
+
     // КЛП. Для каждого узла передаём значение, путь (L и R), высоту и наличие правой ветви.
     template<typename Visitor>
     void visitStructure(Visitor visit) const;
+
+    template<typename Function>
+    AVLTree map(Function transform) const;
+
+    template<typename Predicate>
+    AVLTree where(Predicate keep) const;
+
+    // Обход по возрастанию. Сначала передаём элемент, затем накопленный итог.
+    template<typename Function, typename R>
+    R reduce(Function combine, R accumulator) const;
 
     std::size_t getSize() const noexcept;
     int getHeight() const noexcept;
@@ -69,3 +85,4 @@ public:
 #include "AVLTree.tpp"
 #include "AVLTreeBalance.tpp"
 #include "AVLTreeTraversal.tpp"
+#include "AVLTreeOperations.tpp"

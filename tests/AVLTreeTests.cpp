@@ -144,6 +144,68 @@ void printer() {
     CHECK(out.str() == "6 [h=2]\n├── L: 4 [h=1]\n└── R: 8 [h=1]\n");
 }
 
+void traversal() {
+    Tree t;
+    int calls = 0;
+    t.traverse("ЛКП", [&](int) { ++calls; });
+    CHECK(calls == 0);
+
+    for (int x : {8,4,12,2,6,14}) t.insert(x);
+    auto checkOrder = [&](const char* order, const std::vector<int>& expected) {
+        std::vector<int> actual;
+        t.traverse(order, [&](int value) { actual.push_back(value); });
+        CHECK(actual == expected);
+    };
+    checkOrder("КЛП", {8,4,2,6,12,14});
+    checkOrder("КПЛ", {8,12,14,4,6,2});
+    checkOrder("ЛКП", {2,4,6,8,12,14});
+    checkOrder("ПКЛ", {14,12,8,6,4,2});
+    checkOrder("ЛПК", {2,6,4,14,12,8});
+    checkOrder("ПЛК", {14,12,6,2,4,8});
+
+    for (const char* bad : {"", "ЛК", "ЛЛП", "КЛПП", "КЛХ"}) {
+        try {
+            t.traverse(bad, [&](int) { ++calls; });
+            CHECK(false);
+        } catch (const std::invalid_argument&) {
+            CHECK(calls == 0);
+        }
+    }
+    verify(t, {2,4,6,8,12,14});
+}
+
+void operations() {
+    Tree t;
+    int calls = 0;
+    verify(t.map([&](int x) { ++calls; return x; }), {});
+    verify(t.where([&](int) { ++calls; return true; }), {});
+    CHECK(t.reduce([&](int x, int s) { ++calls; return x+s; }, 7) == 7);
+    CHECK(calls == 0);
+
+    for (int x : {2, 1, 3}) t.insert(x);
+    verify(t.map([](int x) { return -x; }), {-3,-2,-1});
+    verify(t.map([](int x) { return x % 2; }), {0,1});
+    verify(t.where([](int x) { return x > 1; }), {2,3});
+    verify(t.where([](int) { return false; }), {});
+    auto all = t.where([](int) { return true; });
+    all.clear();
+    // Пример из задания: f(x,s) = 2x + 3s, начальный итог 4. Получаем 14, 46, 144.
+    CHECK(t.reduce([](int x, int s) { return 2*x + 3*s; }, 4) == 144);
+    CHECK(t.reduce([](int x, std::string s) {
+        return s + std::to_string(x);
+    }, std::string{}) == "123");
+
+    try {
+        t.map([](int x) {
+            if (x == 2) throw std::invalid_argument("test");
+            return x;
+        });
+        CHECK(false);
+    } catch (const std::invalid_argument&) {
+        verify(t, {1,2,3});
+    }
+}
+
 int main(int argc, char** argv) {
     const std::string group = argc == 2 ? argv[1] : "all";
     bool ran = false;
@@ -161,6 +223,8 @@ int main(int argc, char** argv) {
         run("ownership", ownership);
         run("random", randomOperations);
         run("printer", printer);
+        run("traversal", traversal);
+        run("operations", operations);
     } catch (const std::exception& e) {
         std::cerr << e.what() << "\n";
         return 1;
