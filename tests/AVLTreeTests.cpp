@@ -206,6 +206,42 @@ void operations() {
     }
 }
 
+void subtrees() {
+    Tree t, empty;
+    CHECK(t.containsSubtree(empty));
+    for (int x : {8,4,12,2,6,10,14,7}) t.insert(x);
+    CHECK(t.containsSubtree(empty) && !empty.containsSubtree(t));
+    CHECK(t.containsSubtree(t));
+    auto whole = t.getSubtree(8);
+    CHECK(whole.containsSubtree(t) && t.containsSubtree(whole));
+    auto branch = t.getSubtree(4);
+    verify(branch, {2,4,6,7});
+    CHECK(t.containsSubtree(branch));
+    auto leaf = t.getSubtree(7);
+    verify(leaf, {7});
+    CHECK(t.containsSubtree(leaf));
+    CHECK(branch.remove(7));
+    CHECK(!t.containsSubtree(branch) && t.contains(7));
+
+    // Те же ключи и корень, но у 4 справа стоит 7 с левым потомком 6.
+    Tree different;
+    for (int x : {4,2,7,6}) different.insert(x);
+    verify(different, {2,4,6,7});
+    CHECK(!t.containsSubtree(different));
+    Tree absent;
+    absent.insert(99);
+    CHECK(!t.containsSubtree(absent));
+    try {
+        t.getSubtree(99);
+        CHECK(false);
+    } catch (const std::out_of_range&) {
+        CHECK(t.getSize() == 8);
+    }
+    t.clear();
+    verify(whole, {2,4,6,7,8,10,12,14});
+    verify(branch, {2,4,6});
+}
+
 int main(int argc, char** argv) {
     const std::string group = argc == 2 ? argv[1] : "all";
     bool ran = false;
@@ -225,6 +261,7 @@ int main(int argc, char** argv) {
         run("printer", printer);
         run("traversal", traversal);
         run("operations", operations);
+        run("subtrees", subtrees);
     } catch (const std::exception& e) {
         std::cerr << e.what() << "\n";
         return 1;

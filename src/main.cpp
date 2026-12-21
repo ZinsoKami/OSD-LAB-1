@@ -35,6 +35,14 @@ int main() {
     printTree(filtered, std::cout);
     std::cout << "reduce (sum): " << sum << "\n";
 
+    auto branch = tree.getSubtree(8);
+    std::cout << "Subtree rooted at 8:\n";
+    printTree(branch, std::cout);
+    std::cout << "Before removing 12 from copy: " << tree.containsSubtree(branch) << "\n";
+    branch.remove(12);
+    std::cout << "After removing 12 from copy: " << tree.containsSubtree(branch) << "\n";
+    std::cout << "Original contains 12: " << tree.contains(12) << "\n";
+
     const int removals[] = {4, 8, 6, 6, 12};
     for (int value : removals) {
         const bool removed = tree.remove(value);

@@ -25,7 +25,8 @@ private:
     std::size_t size;
 
     static void destroyTree(Node* node) noexcept;
-    static Node* copyTree(const Node* node);
+    static Node* copyTree(const Node* node, std::size_t& count);
+    static bool sameBranch(const Node* a, const Node* b);
 
     static void validateValue(const T& value);
     static int getNodeHeight(const Node* node) noexcept;
@@ -75,6 +76,9 @@ public:
     // Обход по возрастанию. Сначала передаём элемент, затем накопленный итог.
     template<typename Function, typename R>
     R reduce(Function combine, R accumulator) const;
+
+    AVLTree getSubtree(const T& value) const;
+    bool containsSubtree(const AVLTree& other) const;
 
     std::size_t getSize() const noexcept;
     int getHeight() const noexcept;

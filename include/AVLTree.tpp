@@ -46,7 +46,7 @@ AVLTree<T>::~AVLTree() noexcept {
 }
 
 template<typename T>
-typename AVLTree<T>::Node* AVLTree<T>::copyTree(const Node* node) {
+typename AVLTree<T>::Node* AVLTree<T>::copyTree(const Node* node, std::size_t& count) {
     if (node == nullptr) {
         return nullptr;
     }
@@ -55,20 +55,23 @@ typename AVLTree<T>::Node* AVLTree<T>::copyTree(const Node* node) {
     copy->height = node->height;
 
     try {
-        copy->left = copyTree(node->left);
-        copy->right = copyTree(node->right);
+        copy->left = copyTree(node->left, count);
+        copy->right = copyTree(node->right, count);
     } catch (...) {
         // Удаляем только ту часть копии, которую успели построить.
         destroyTree(copy);
         throw;
     }
 
+    ++count;
     return copy;
 }
 
 template<typename T>
 AVLTree<T>::AVLTree(const AVLTree& other)
-    : root(copyTree(other.root)), size(other.size) {}
+    : AVLTree() {
+    root = copyTree(other.root, size);
+}
 
 template<typename T>
 void AVLTree<T>::swap(AVLTree& other) noexcept {
