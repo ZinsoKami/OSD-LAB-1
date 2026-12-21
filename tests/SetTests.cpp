@@ -1,6 +1,7 @@
 #include "Set.hpp"
 #include <stdexcept>
 #include <utility>
+#include <string>
 
 #define CHECK(expr) do { if (!(expr)) throw std::runtime_error(#expr); } while (false)
 
@@ -66,7 +67,36 @@ void operations() {
     CHECK(a.getSize() == 4 && b.getSize() == 4);
 }
 
+void functional() {
+    Set<int> a;
+    for (int x : {2, -2, 1, 3}) a.add(x);
+
+    auto square = [](int x) { return x * x; };
+    auto positive = [](int x) { return x > 0; };
+    auto sum = [](int x, int acc) { return acc + x; };
+
+    const auto squares = a.map(square);
+    CHECK(squares.getSize() == 3);
+    CHECK(squares.contains(1) && squares.contains(4) && squares.contains(9));
+
+    const auto positives = a.where(positive);
+    CHECK(positives.getSize() == 3 && !positives.contains(-2));
+    CHECK(a.getSize() == 4 && a.contains(-2));
+    CHECK(a.reduce(sum, 10) == 14);
+
+    auto append = [](int x, std::string acc) {
+        return acc + " " + std::to_string(x);
+    };
+    CHECK(a.reduce(append, std::string("A")) == "A -2 1 2 3");
+
+    const Set<int> empty;
+    CHECK(empty.map(square).isEmpty());
+    CHECK(empty.where(positive).isEmpty());
+    CHECK(empty.reduce(sum, 10) == 10);
+}
+
 int main() {
     basic();
     operations();
+    functional();
 }

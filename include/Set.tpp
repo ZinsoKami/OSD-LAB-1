@@ -39,20 +39,16 @@ Set<T> Set<T>::unionWith(const Set& other) const {
 
 template<typename T>
 Set<T> Set<T>::intersection(const Set& other) const {
-    Set result;
-    result.tree = tree.where([&](const T& value) {
+    return where([&](const T& value) {
         return other.contains(value);
     });
-    return result;
 }
 
 template<typename T>
 Set<T> Set<T>::difference(const Set& other) const {
-    Set result;
-    result.tree = tree.where([&](const T& value) {
+    return where([&](const T& value) {
         return !other.contains(value);
     });
-    return result;
 }
 
 template<typename T>
@@ -71,4 +67,26 @@ bool Set<T>::isSubsetOf(const Set& other) const {
 template<typename T>
 bool Set<T>::operator==(const Set& other) const {
     return getSize() == other.getSize() && isSubsetOf(other);
+}
+
+template<typename T>
+template<typename Function>
+Set<T> Set<T>::map(Function transform) const {
+    Set result;
+    result.tree = tree.map(std::move(transform));
+    return result;
+}
+
+template<typename T>
+template<typename Predicate>
+Set<T> Set<T>::where(Predicate keep) const {
+    Set result;
+    result.tree = tree.where(std::move(keep));
+    return result;
+}
+
+template<typename T>
+template<typename Function, typename R>
+R Set<T>::reduce(Function combine, R accumulator) const {
+    return tree.reduce(std::move(combine), std::move(accumulator));
 }

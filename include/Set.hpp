@@ -1,6 +1,7 @@
 #pragma once
 
 #include <cstddef>
+#include <utility>
 #include "AVLTree.hpp"
 
 template<typename T>
@@ -22,6 +23,16 @@ public:
     Set difference(const Set& other) const;
     bool isSubsetOf(const Set& other) const;
     bool operator==(const Set& other) const;
+
+    template<typename Function>
+    Set map(Function transform) const;
+
+    template<typename Predicate>
+    Set where(Predicate keep) const;
+
+    // Обход по возрастанию. Сначала элемент, затем накопленный результат.
+    template<typename Function, typename R>
+    R reduce(Function combine, R accumulator) const;
 };
 
 #include "Set.tpp"
