@@ -133,16 +133,6 @@ bool AVLTree<T>::contains(const T& value) const {
 }
 
 template<typename T>
-int AVLTree<T>::getNodeHeight(const Node* node) noexcept {
-    return node == nullptr ? 0 : node->height;
-}
-
-template<typename T>
-void AVLTree<T>::updateHeight(Node* node) noexcept {
-    node->height = 1 + std::max(getNodeHeight(node->left), getNodeHeight(node->right));
-}
-
-template<typename T>
 bool AVLTree<T>::insertNode(Node*& node, const T& value) {
     if (node == nullptr) {
         node = new Node(value);
@@ -158,9 +148,9 @@ bool AVLTree<T>::insertNode(Node*& node, const T& value) {
         return false;
     }
 
-    // На обратном пути пересчитываем высоты только изменённых поддеревьев.
+    // На обратном пути балансируем изменённые поддеревья.
     if (inserted) {
-        updateHeight(node);
+        balance(node);
     }
     return inserted;
 }
@@ -186,7 +176,7 @@ typename AVLTree<T>::Node* AVLTree<T>::detachMin(Node*& node) noexcept {
     }
 
     Node* minimum = detachMin(node->left);
-    updateHeight(node);
+    balance(node);
     return minimum;
 }
 
@@ -220,7 +210,7 @@ bool AVLTree<T>::removeNode(Node*& node, const T& value) {
     }
 
     if (node != nullptr) {
-        updateHeight(node);
+        balance(node);
     }
     return true;
 }
