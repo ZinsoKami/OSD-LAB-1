@@ -4,6 +4,7 @@
 #include <cmath>
 #include <cstddef>
 #include <stdexcept>
+#include <string>
 #include <type_traits>
 #include <utility>
 
@@ -38,6 +39,9 @@ private:
     static bool removeNode(Node*& node, const T& value);
     const Node* findNode(const T& value) const;
 
+    template<typename Visitor>
+    static void visitBranch(const Node* node, std::string& path, Visitor& visit);
+
 public:
     AVLTree() noexcept;
     AVLTree(const AVLTree& other);
@@ -52,6 +56,10 @@ public:
     bool insert(const T& value);
     bool remove(const T& value);
 
+    // КЛП. Для каждого узла передаём значение, путь (L и R), высоту и наличие правой ветви.
+    template<typename Visitor>
+    void visitStructure(Visitor visit) const;
+
     std::size_t getSize() const noexcept;
     int getHeight() const noexcept;
     void clear() noexcept;
@@ -60,3 +68,4 @@ public:
 
 #include "AVLTree.tpp"
 #include "AVLTreeBalance.tpp"
+#include "AVLTreeTraversal.tpp"

@@ -38,6 +38,7 @@ void AVLTree<T>::rotateLeft(Node*& node) noexcept {
 
 template<typename T>
 void AVLTree<T>::balance(Node*& node) noexcept {
+    // Шаг из BST сохранён. Затем проверяем баланс обеих ветвей.
     updateHeight(node);
     const int factor = getBalanceFactor(node);
 

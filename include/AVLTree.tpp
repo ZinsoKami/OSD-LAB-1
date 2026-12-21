@@ -150,7 +150,8 @@ bool AVLTree<T>::insertNode(Node*& node, const T& value) {
 
     // На обратном пути балансируем изменённые поддеревья.
     if (inserted) {
-        balance(node);
+        // BST: updateHeight(node);
+        balance(node); // AVL: обновляем высоту и при необходимости выполняем поворот.
     }
     return inserted;
 }
@@ -176,7 +177,8 @@ typename AVLTree<T>::Node* AVLTree<T>::detachMin(Node*& node) noexcept {
     }
 
     Node* minimum = detachMin(node->left);
-    balance(node);
+    // BST: updateHeight(node);
+    balance(node); // AVL: обновляем высоту и при необходимости выполняем поворот.
     return minimum;
 }
 
@@ -210,7 +212,8 @@ bool AVLTree<T>::removeNode(Node*& node, const T& value) {
     }
 
     if (node != nullptr) {
-        balance(node);
+        // BST: updateHeight(node);
+        balance(node); // AVL: обновляем высоту и при необходимости выполняем поворот.
     }
     return true;
 }
