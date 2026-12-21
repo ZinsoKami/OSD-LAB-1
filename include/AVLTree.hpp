@@ -27,10 +27,7 @@ private:
 
     static void destroyTree(Node* node) noexcept;
     static Node* copyTree(const Node* node, std::size_t& count);
-    static void writeQuoted(std::ostringstream& out, std::string_view text);
     static void serializeNode(const Node* node, std::ostringstream& out);
-    static std::string readQuoted(std::istringstream& in);
-    static T readValue(std::istringstream& in);
     static Node* deserializeNode(std::istringstream& in, std::size_t& count,
                                  const T* lower, const T* upper, int depth);
     static bool sameBranch(const Node* a, const Node* b);
