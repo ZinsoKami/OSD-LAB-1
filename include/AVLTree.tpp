@@ -174,3 +174,63 @@ bool AVLTree<T>::insert(const T& value) {
     ++size;
     return true;
 }
+
+template<typename T>
+typename AVLTree<T>::Node* AVLTree<T>::detachMin(Node*& node) noexcept {
+    // В непустом поддереве минимум находится в крайнем левом узле.
+    if (node->left == nullptr) {
+        Node* minimum = node;
+        node = minimum->right;
+        minimum->right = nullptr;
+        return minimum;
+    }
+
+    Node* minimum = detachMin(node->left);
+    updateHeight(node);
+    return minimum;
+}
+
+template<typename T>
+bool AVLTree<T>::removeNode(Node*& node, const T& value) {
+    if (node == nullptr) {
+        return false;
+    }
+
+    if (value < node->value) {
+        if (!removeNode(node->left, value)) {
+            return false;
+        }
+    } else if (node->value < value) {
+        if (!removeNode(node->right, value)) {
+            return false;
+        }
+    } else {
+        Node* old = node;
+        if (old->left == nullptr) {
+            node = old->right;
+        } else if (old->right == nullptr) {
+            node = old->left;
+        } else {
+            // Переносим сам узел, поэтому присваивание значений T не требуется.
+            node = detachMin(old->right);
+            node->left = old->left;
+            node->right = old->right;
+        }
+        delete old;
+    }
+
+    if (node != nullptr) {
+        updateHeight(node);
+    }
+    return true;
+}
+
+template<typename T>
+bool AVLTree<T>::remove(const T& value) {
+    validateValue(value);
+    if (!removeNode(root, value)) {
+        return false;
+    }
+    --size;
+    return true;
+}

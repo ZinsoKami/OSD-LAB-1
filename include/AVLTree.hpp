@@ -29,6 +29,8 @@ private:
     static int getNodeHeight(const Node* node) noexcept;
     static void updateHeight(Node* node) noexcept;
     static bool insertNode(Node*& node, const T& value);
+    static Node* detachMin(Node*& node) noexcept;
+    static bool removeNode(Node*& node, const T& value);
     const Node* findNode(const T& value) const;
 
 public:
@@ -43,6 +45,7 @@ public:
 
     bool contains(const T& value) const;
     bool insert(const T& value);
+    bool remove(const T& value);
 
     std::size_t getSize() const noexcept;
     int getHeight() const noexcept;
