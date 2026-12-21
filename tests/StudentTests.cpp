@@ -1,3 +1,5 @@
+#include "TreePrinter.hpp"
+#include <sstream>
 #include "Student.hpp"
 #include "Set.hpp"
 #include <stdexcept>
@@ -44,7 +46,44 @@ void ordering() {
     CHECK(group.remove(a) && group.contains(b));
 }
 
+void streams() {
+    Student a(101, "Иванов", "Иван", "Иванович", "15.03.2005");
+    Student b(102, "Орлова", "Анна", "", "29.02.2004");
+    std::ostringstream out;
+    out << a << ' ' << b;
+    CHECK(out.str() == "101;Иванов;Иван;Иванович;15.03.2005 102;Орлова;Анна;;29.02.2004");
+
+    Student x, y;
+    std::istringstream in(out.str());
+    CHECK(in >> x >> y);
+    CHECK(x == a && x.getBirthDate() == a.getBirthDate());
+    CHECK(y == b && y.getBirthDate() == b.getBirthDate());
+
+    for (auto text : {"-1;A;B;;01.01.2000", "1a;A;B;;01.01.2000",
+                      "99999999999999999999;A;B;;01.01.2000", "1;A;B",
+                      "1;A;B;;31.02.2000", "1;A;B;;01.01.2000;extra",
+                      "1;;B;;01.01.2000", "1;A,B;C;;01.01.2000"}) {
+        std::istringstream bad(text);
+        CHECK(!(bad >> x));
+        CHECK(x == a && x.getBirthDate() == a.getBirthDate());
+    }
+
+    AVLTree<Student> tree;
+    tree.insert(a);
+    tree.insert(b);
+    CHECK(AVLTree<Student>::fromString(tree.toString()).toString() == tree.toString());
+    std::ostringstream printed;
+    printTree(tree, printed);
+    CHECK(printed.str().find("101;Иванов") != std::string::npos);
+
+    Set<Student> group;
+    group.add(a);
+    group.add(b);
+    CHECK(Set<Student>::fromString(group.toString()).toString() == group.toString());
+}
+
 int main() {
     dates();
     ordering();
+    streams();
 }

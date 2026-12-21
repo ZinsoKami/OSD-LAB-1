@@ -1,5 +1,6 @@
 #pragma once
 
+#include <iosfwd>
 #include <string>
 
 class Student {
@@ -28,4 +29,7 @@ public:
 
     bool operator<(const Student& other) const;
     bool operator==(const Student& other) const;
+
+    friend std::ostream& operator<<(std::ostream& out, const Student& student);
+    friend std::istream& operator>>(std::istream& in, Student& student);
 };

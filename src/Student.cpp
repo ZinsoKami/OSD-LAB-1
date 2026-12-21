@@ -1,5 +1,9 @@
 #include "Student.hpp"
 
+#include <charconv>
+#include <istream>
+#include <ostream>
+#include <sstream>
 #include <stdexcept>
 
 Student::Student(unsigned int id, const std::string& lastName,
@@ -9,6 +13,13 @@ Student::Student(unsigned int id, const std::string& lastName,
       middleName(middleName), birthDate(birthDate) {
     if (lastName.empty() || firstName.empty()) {
         throw std::invalid_argument("Last name and first name are required");
+    }
+    // Разделители записи студента, дерева и множества.
+    const char* reserved = ";,{} \t\r\n\v\f";
+    if (lastName.find_first_of(reserved) != std::string::npos ||
+        firstName.find_first_of(reserved) != std::string::npos ||
+        middleName.find_first_of(reserved) != std::string::npos) {
+        throw std::invalid_argument("Unexpected separator in student name");
     }
     if (!isValidDate(birthDate)) {
         throw std::invalid_argument("Invalid birth date, expected DD.MM.YYYY");
@@ -70,4 +81,41 @@ bool Student::operator<(const Student& other) const {
 bool Student::operator==(const Student& other) const {
     return lastName == other.lastName && firstName == other.firstName &&
            middleName == other.middleName && id == other.id;
+}
+
+std::ostream& operator<<(std::ostream& out, const Student& student) {
+    return out << std::to_string(student.id) << ';'
+               << student.lastName << ';' << student.firstName << ';'
+               << student.middleName << ';' << student.birthDate;
+}
+
+std::istream& operator>>(std::istream& in, Student& student) {
+    std::string record;
+    if (!(in >> record)) return in;
+
+    std::istringstream fields(record);
+    std::string idText, lastName, firstName, middleName, birthDate;
+    if (!std::getline(fields, idText, ';') ||
+        !std::getline(fields, lastName, ';') ||
+        !std::getline(fields, firstName, ';') ||
+        !std::getline(fields, middleName, ';') ||
+        !std::getline(fields, birthDate)) {
+        in.setstate(std::ios::failbit);
+        return in;
+    }
+
+    unsigned int id;
+    const char* end = idText.data() + idText.size();
+    auto parsed = std::from_chars(idText.data(), end, id);
+    if (parsed.ec != std::errc{} || parsed.ptr != end) {
+        in.setstate(std::ios::failbit);
+        return in;
+    }
+
+    try {
+        student = Student(id, lastName, firstName, middleName, birthDate);
+    } catch (const std::invalid_argument&) {
+        in.setstate(std::ios::failbit);
+    }
+    return in;
 }
