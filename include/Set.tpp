@@ -1,3 +1,5 @@
+#include "ValueIO.hpp"
+
 template<typename T>
 bool Set<T>::add(const T& value) {
     return tree.insert(value);
@@ -89,4 +91,43 @@ template<typename T>
 template<typename Function, typename R>
 R Set<T>::reduce(Function combine, R accumulator) const {
     return tree.reduce(std::move(combine), std::move(accumulator));
+}
+
+template<typename T>
+std::string Set<T>::toString() const {
+    std::ostringstream out;
+    out.precision(17);
+    out << "{";
+    bool first = true;
+    tree.traverse("ЛКП", [&](const T& value) {
+        if (!first) out << ", ";
+        ValueIO::writeValue(out, value);
+        first = false;
+    });
+    out << "}";
+    return out.str();
+}
+
+template<typename T>
+Set<T> Set<T>::fromString(const std::string& text) {
+    std::istringstream in(text);
+    Set result;
+    in >> std::ws;
+    if (in.get() != '{') throw std::invalid_argument("Expected opening brace");
+
+    in >> std::ws;
+    if (in.peek() != '}') {
+        while (true) {
+            result.add(ValueIO::readValue<T>(in, ",}"));
+            in >> std::ws;
+            if (in.peek() != ',') break;
+            in.get();
+            in >> std::ws;
+        }
+    }
+
+    if (in.get() != '}') throw std::invalid_argument("Expected closing brace");
+    in >> std::ws;
+    if (!in.eof()) throw std::invalid_argument("Extra data after set");
+    return result;
 }

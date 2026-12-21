@@ -95,8 +95,45 @@ void functional() {
     CHECK(empty.reduce(sum, 10) == 10);
 }
 
+template<typename T>
+void expectInvalidSet(const std::string& text) {
+    try {
+        Set<T>::fromString(text);
+    } catch (const std::invalid_argument&) {
+        return;
+    }
+    CHECK(false);
+}
+
+void serialization() {
+    CHECK(Set<int>::fromString(" { } ").toString() == "{}");
+    CHECK(Set<int>::fromString("{5}").toString() == "{5}");
+    const auto a = Set<int>::fromString(" { 3,1, -2, 1 } ");
+    CHECK(a.toString() == "{-2, 1, 3}");
+    CHECK(Set<int>::fromString(a.toString()) == a);
+
+    Set<std::string> words;
+    words.add("");
+    words.add("a, b}");
+    words.add("a \"quote\"\\");
+    CHECK(Set<std::string>::fromString(words.toString()) == words);
+    CHECK(Set<char>::fromString(R"({",", "}"})").getSize() == 2);
+    Set<double> numbers;
+    numbers.add(1.0000000000000002);
+    numbers.add(-0.25);
+    CHECK(Set<double>::fromString(numbers.toString()) == numbers);
+
+    for (auto text : {"", "{", "1, 2", "{1", "{,1}", "{1,}", "{1,,2}",
+                      "{1 2}", "{2x}", "{} extra", "{1} {2}"}) {
+        expectInvalidSet<int>(text);
+    }
+    expectInvalidSet<std::string>(R"({"open})");
+    expectInvalidSet<std::string>(R"({"a" "b"})");
+}
+
 int main() {
     basic();
     operations();
     functional();
+    serialization();
 }

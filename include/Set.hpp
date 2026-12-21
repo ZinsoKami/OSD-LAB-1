@@ -1,6 +1,7 @@
 #pragma once
 
 #include <cstddef>
+#include <string>
 #include <utility>
 #include "AVLTree.hpp"
 
@@ -33,6 +34,9 @@ public:
     // Обход по возрастанию. Сначала элемент, затем накопленный результат.
     template<typename Function, typename R>
     R reduce(Function combine, R accumulator) const;
+
+    std::string toString() const;
+    static Set fromString(const std::string& text);
 };
 
 #include "Set.tpp"
