@@ -3,6 +3,7 @@
 #include <algorithm>
 #include <cmath>
 #include <cstddef>
+#include <sstream>
 #include <stdexcept>
 #include <string>
 #include <string_view>
@@ -26,6 +27,8 @@ private:
 
     static void destroyTree(Node* node) noexcept;
     static Node* copyTree(const Node* node, std::size_t& count);
+    static void writeQuoted(std::ostringstream& out, std::string_view text);
+    static void serializeNode(const Node* node, std::ostringstream& out);
     static bool sameBranch(const Node* a, const Node* b);
 
     static void validateValue(const T& value);
@@ -80,6 +83,9 @@ public:
     AVLTree getSubtree(const T& value) const;
     bool containsSubtree(const AVLTree& other) const;
 
+    // КЛП с маркером # для каждого пустого поддерева.
+    std::string toString() const;
+
     std::size_t getSize() const noexcept;
     int getHeight() const noexcept;
     void clear() noexcept;
@@ -90,3 +96,4 @@ public:
 #include "AVLTreeBalance.tpp"
 #include "AVLTreeTraversal.tpp"
 #include "AVLTreeOperations.tpp"
+#include "AVLTreeSerialization.tpp"

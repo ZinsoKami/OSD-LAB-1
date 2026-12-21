@@ -242,6 +242,38 @@ void subtrees() {
     verify(branch, {2,4,6});
 }
 
+void serialization() {
+    Tree t;
+    CHECK(t.toString() == "#");
+    t.insert(8);
+    CHECK(t.toString() == "8 # #");
+    t.insert(4);
+    CHECK(t.toString() == "8 4 # # #");
+    for (int x : {12,2,6}) t.insert(x);
+    CHECK(t.toString() == "8 4 2 # # 6 # # 12 # #");
+    verify(t, {2,4,6,8,12});
+    Tree right;
+    right.insert(-2);
+    right.insert(0);
+    CHECK(right.toString() == "-2 # 0 # #");
+
+    AVLTree<std::string> words;
+    words.insert("#");
+    words.insert("");
+    words.insert("a \"b\"\\c");
+    CHECK(words.toString() == R"("#" "" # # "a \"b\"\\c" # #)");
+    AVLTree<char> symbol;
+    symbol.insert('#');
+    CHECK(symbol.toString() == "\"#\" # #");
+
+    AVLTree<double> numbers;
+    const double x = std::nextafter(1.0, 2.0);
+    numbers.insert(x);
+    std::istringstream input(numbers.toString());
+    double restored = 0;
+    CHECK((input >> restored) && restored == x);
+}
+
 int main(int argc, char** argv) {
     const std::string group = argc == 2 ? argv[1] : "all";
     bool ran = false;
@@ -262,6 +294,7 @@ int main(int argc, char** argv) {
         run("traversal", traversal);
         run("operations", operations);
         run("subtrees", subtrees);
+        run("serialization", serialization);
     } catch (const std::exception& e) {
         std::cerr << e.what() << "\n";
         return 1;

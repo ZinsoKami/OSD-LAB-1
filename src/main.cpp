@@ -43,6 +43,8 @@ int main() {
     std::cout << "After removing 12 from copy: " << tree.containsSubtree(branch) << "\n";
     std::cout << "Original contains 12: " << tree.contains(12) << "\n";
 
+    std::cout << "Serialized (KLP): " << tree.toString() << "\n";
+
     const int removals[] = {4, 8, 6, 6, 12};
     for (int value : removals) {
         const bool removed = tree.remove(value);
