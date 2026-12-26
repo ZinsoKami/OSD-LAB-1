@@ -45,10 +45,14 @@ void collections() {
 
 int main() {
     collections();
-    auto output = runMenu("abc\n9\n1\n1\n0\n0\n2\n4\n0\n0\n3\n\n0\n");
+    auto config = runMenu("3\n4\n1\n0\n12500\n2\n-1\n3\n3\n17\n0\n0\n3\n4\n4\n0\n0\n0\n");
+    CHECK(config.find("Размеры: 10000 12500\nПовторов: 3    Seed: 17") != std::string::npos);
+    CHECK(config.rfind("Повторов: 5    Seed: 42") > config.rfind("Seed: 17"));
+    CHECK(runMenu("3\n4\n1\n").find("Работа завершена.") != std::string::npos);
+    auto output = runMenu("abc\n9\n1\n1\n0\n0\n2\n4\n0\n0\n3\n0\n0\n");
     CHECK(output.find("AVL-дерево | int") != std::string::npos);
     CHECK(output.find("Множество | Student") != std::string::npos);
-    CHECK(output.find("Замеры пока недоступны") != std::string::npos);
+    CHECK(output.find("Полное исследование") != std::string::npos);
     CHECK(output.find("Работа завершена.") != std::string::npos);
     CHECK(runMenu("0\n1\n").find("Тип элементов") == std::string::npos);
     CHECK(runMenu("1\n").find("Работа завершена.") != std::string::npos);

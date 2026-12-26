@@ -21,20 +21,21 @@ target_compile_features(console_output PUBLIC cxx_std_17)
 add_library(type_actions src/cli/TypeActions.cpp)
 target_link_libraries(type_actions PUBLIC console_input console_output data_generator)
 
-add_library(application src/cli/Application.cpp)
-target_link_libraries(application PUBLIC type_actions)
-
 add_library(benchmark
     src/benchmark/Benchmark.cpp
     src/benchmark/CsvWriter.cpp
     src/benchmark/BenchmarkData.cpp
     src/benchmark/TreeBenchmark.cpp
+    src/benchmark/SetBenchmark.cpp
 )
 target_include_directories(benchmark PUBLIC include)
 target_compile_features(benchmark PUBLIC cxx_std_17)
 
+add_library(application src/cli/Application.cpp src/cli/BenchmarkMenu.cpp)
+target_link_libraries(application PUBLIC type_actions benchmark)
+
 add_executable(lab1 src/main.cpp)
-target_link_libraries(lab1 PRIVATE application benchmark)
+target_link_libraries(lab1 PRIVATE application)
 
 add_executable(tree_demo examples/TreeDemo.cpp)
 target_include_directories(tree_demo PRIVATE include)
@@ -87,4 +88,7 @@ if(BUILD_TESTING)
     add_executable(tree_benchmark_tests tests/TreeBenchmarkTests.cpp)
     target_link_libraries(tree_benchmark_tests PRIVATE benchmark)
     add_test(NAME benchmark.tree COMMAND tree_benchmark_tests)
+    add_executable(set_benchmark_tests tests/SetBenchmarkTests.cpp)
+    target_link_libraries(set_benchmark_tests PRIVATE benchmark)
+    add_test(NAME benchmark.set COMMAND set_benchmark_tests)
 endif()

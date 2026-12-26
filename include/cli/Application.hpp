@@ -1,5 +1,6 @@
 #pragma once
 
+#include "cli/BenchmarkMenu.hpp"
 #include "cli/ConsoleInput.hpp"
 #include "cli/ConsoleOutput.hpp"
 
@@ -10,7 +11,7 @@ private:
 
     void mainMenu();
     void typeMenu(bool tree);
-    void benchmarkMenu();
+    BenchmarkMenu benchmarks{input, screen};
 
 public:
     Application() = default;

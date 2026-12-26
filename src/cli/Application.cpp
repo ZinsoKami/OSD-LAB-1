@@ -29,7 +29,7 @@ void Application::mainMenu() {
         switch (input.readChoice("Ваш выбор > ", 0, 3)) {
             case 1: typeMenu(true); break;
             case 2: typeMenu(false); break;
-            case 3: benchmarkMenu(); break;
+            case 3: benchmarks.run(); break;
             case 0: return;
         }
     }
@@ -64,10 +64,4 @@ void Application::typeMenu(bool tree) {
             case 4: open(Student{}); break;
         }
     }
-}
-
-void Application::benchmarkMenu() {
-    screen.clear();
-    screen.title("Исследование производительности");
-    input.readString("Замеры пока недоступны. Enter — назад.");
 }
