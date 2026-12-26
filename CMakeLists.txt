@@ -24,7 +24,7 @@ target_link_libraries(type_actions PUBLIC console_input console_output data_gene
 add_library(application src/cli/Application.cpp)
 target_link_libraries(application PUBLIC type_actions)
 
-add_library(benchmark src/benchmark/Benchmark.cpp)
+add_library(benchmark src/benchmark/Benchmark.cpp src/benchmark/CsvWriter.cpp)
 target_include_directories(benchmark PUBLIC include)
 target_compile_features(benchmark PUBLIC cxx_std_17)
 
@@ -73,4 +73,7 @@ if(BUILD_TESTING)
     add_executable(benchmark_tests tests/BenchmarkTests.cpp)
     target_link_libraries(benchmark_tests PRIVATE benchmark)
     add_test(NAME benchmark.basic COMMAND benchmark_tests)
+    add_executable(csv_tests tests/CsvWriterTests.cpp)
+    target_link_libraries(csv_tests PRIVATE benchmark)
+    add_test(NAME benchmark.csv COMMAND csv_tests)
 endif()
