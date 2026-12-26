@@ -1,3 +1,5 @@
+#include "cli/TreeMenu.hpp"
+#include "cli/SetMenu.hpp"
 #include "cli/Application.hpp"
 
 #include <string>
@@ -25,15 +27,16 @@ void Application::mainMenu() {
         screen.separator();
 
         switch (input.readChoice("Ваш выбор > ", 0, 3)) {
-            case 1: typeMenu("AVL-дерево"); break;
-            case 2: typeMenu("Множество"); break;
+            case 1: typeMenu(true); break;
+            case 2: typeMenu(false); break;
             case 3: benchmarkMenu(); break;
             case 0: return;
         }
     }
 }
 
-void Application::typeMenu(std::string_view title) {
+void Application::typeMenu(bool tree) {
+    std::string title = tree ? "AVL-дерево" : "Множество";
     const char* types[] = {"int", "double", "string", "Student"};
     while (true) {
         screen.clear();
@@ -48,10 +51,18 @@ void Application::typeMenu(std::string_view title) {
         int choice = input.readChoice("Ваш выбор > ", 0, 4);
         if (choice == 0) return;
 
-        // Здесь подключим TreeMenu<T> и SetMenu<T>.
-        screen.clear();
-        screen.title(std::string(title) + " | " + types[choice - 1]);
-        input.readString("Меню операций пока недоступно. Enter — назад.");
+        auto open = [&](auto sample) {
+            using T = decltype(sample);
+            auto heading = title + " | " + types[choice - 1];
+            if (tree) TreeMenu<T>(input, screen).run(heading);
+            else SetMenu<T>(input, screen).run(heading);
+        };
+        switch (choice) {
+            case 1: open(int{}); break;
+            case 2: open(double{}); break;
+            case 3: open(std::string{}); break;
+            case 4: open(Student{}); break;
+        }
     }
 }
 

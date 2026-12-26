@@ -9,7 +9,7 @@ private:
     ConsoleOutput screen;
 
     void mainMenu();
-    void typeMenu(std::string_view title);
+    void typeMenu(bool tree);
     void benchmarkMenu();
 
 public:

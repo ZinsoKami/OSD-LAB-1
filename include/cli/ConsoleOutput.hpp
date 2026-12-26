@@ -13,6 +13,7 @@ public:
     ConsoleOutput();
     explicit ConsoleOutput(std::ostream& output, bool useAnsi = false);
 
+    std::ostream& stream() { return out; }
     void clear();
     void title(std::string_view text);
     void separator();
