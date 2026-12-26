@@ -24,8 +24,12 @@ target_link_libraries(type_actions PUBLIC console_input console_output data_gene
 add_library(application src/cli/Application.cpp)
 target_link_libraries(application PUBLIC type_actions)
 
+add_library(benchmark src/benchmark/Benchmark.cpp)
+target_include_directories(benchmark PUBLIC include)
+target_compile_features(benchmark PUBLIC cxx_std_17)
+
 add_executable(lab1 src/main.cpp)
-target_link_libraries(lab1 PRIVATE application)
+target_link_libraries(lab1 PRIVATE application benchmark)
 
 add_executable(tree_demo examples/TreeDemo.cpp)
 target_include_directories(tree_demo PRIVATE include)
@@ -65,4 +69,8 @@ if(BUILD_TESTING)
     add_executable(type_actions_tests tests/TypeActionsTests.cpp)
     target_link_libraries(type_actions_tests PRIVATE type_actions)
     add_test(NAME cli.types COMMAND type_actions_tests)
+
+    add_executable(benchmark_tests tests/BenchmarkTests.cpp)
+    target_link_libraries(benchmark_tests PRIVATE benchmark)
+    add_test(NAME benchmark.basic COMMAND benchmark_tests)
 endif()
