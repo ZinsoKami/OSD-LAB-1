@@ -18,8 +18,18 @@ add_library(console_output src/cli/ConsoleOutput.cpp)
 target_include_directories(console_output PUBLIC include)
 target_compile_features(console_output PUBLIC cxx_std_17)
 
+add_library(type_actions src/cli/TypeActions.cpp)
+target_link_libraries(type_actions PUBLIC console_input console_output data_generator)
+
+add_library(application src/cli/Application.cpp)
+target_link_libraries(application PUBLIC type_actions)
+
 add_executable(lab1 src/main.cpp)
-target_link_libraries(lab1 PRIVATE student data_generator console_input console_output)
+target_link_libraries(lab1 PRIVATE application)
+
+add_executable(tree_demo examples/TreeDemo.cpp)
+target_include_directories(tree_demo PRIVATE include)
+target_compile_features(tree_demo PRIVATE cxx_std_17)
 
 include(CTest)
 if(BUILD_TESTING)
@@ -48,4 +58,11 @@ if(BUILD_TESTING)
     add_executable(output_tests tests/ConsoleOutputTests.cpp)
     target_link_libraries(output_tests PRIVATE console_output)
     add_test(NAME cli.output COMMAND output_tests)
+
+    add_executable(application_tests tests/ApplicationTests.cpp)
+    target_link_libraries(application_tests PRIVATE application)
+    add_test(NAME cli.navigation COMMAND application_tests)
+    add_executable(type_actions_tests tests/TypeActionsTests.cpp)
+    target_link_libraries(type_actions_tests PRIVATE type_actions)
+    add_test(NAME cli.types COMMAND type_actions_tests)
 endif()
