@@ -5,8 +5,13 @@ add_library(student src/Student.cpp)
 target_include_directories(student PUBLIC include)
 target_compile_features(student PUBLIC cxx_std_17)
 
+add_library(data_generator src/DataGenerator.cpp)
+target_include_directories(data_generator PUBLIC include)
+target_compile_features(data_generator PUBLIC cxx_std_17)
+target_link_libraries(data_generator PUBLIC student)
+
 add_executable(lab1 src/main.cpp)
-target_link_libraries(lab1 PRIVATE student)
+target_link_libraries(lab1 PRIVATE student data_generator)
 
 include(CTest)
 if(BUILD_TESTING)
@@ -25,4 +30,8 @@ if(BUILD_TESTING)
     add_executable(student_tests tests/StudentTests.cpp)
     target_link_libraries(student_tests PRIVATE student)
     add_test(NAME student.basic COMMAND student_tests)
+
+    add_executable(generator_tests tests/DataGeneratorTests.cpp)
+    target_link_libraries(generator_tests PRIVATE data_generator)
+    add_test(NAME generator.data COMMAND generator_tests)
 endif()
