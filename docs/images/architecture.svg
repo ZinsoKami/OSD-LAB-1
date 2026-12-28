@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="700" viewBox="0 0 1280 700" role="img" aria-label="Интерфейс использует генератор, множество и АВЛ-дерево и запускает замеры. Множество использует дерево. Исследование измеряет обе структуры. Тесты проверяют компоненты извне.">
+<rect width="1280" height="700" fill="white"/>
+<defs><marker id="archTip" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M1 1L8 5L1 9" fill="none" stroke="#49677c" stroke-width="1.1"/></marker></defs>
+<g stroke="#49677c" stroke-width="2.5" fill="#eff5fa">
+<rect x="18" y="12" width="1244" height="500" rx="26" fill="#fbfdff" stroke="#a9bfce"/>
+<rect x="55" y="45" width="310" height="86" rx="20"/>
+<rect x="538" y="45" width="388" height="86" rx="20" fill="#dfedf8" stroke="#225989"/>
+<rect x="55" y="228" width="310" height="82" rx="20"/>
+<rect x="918" y="228" width="310" height="82" rx="20"/>
+<rect x="407" y="374" width="466" height="110" rx="20"/>
+<rect x="55" y="552" width="403" height="82" rx="20" fill="#f3f6f8" stroke-dasharray="9 6"/>
+</g>
+<g stroke="#49677c" stroke-width="2.5" fill="none" marker-end="url(#archTip)">
+<path d="M538 88H367"/><path d="M560 131V178H210V226"/><path d="M890 131V178H1073V226"/>
+<path d="M365 269H916"/>
+<path d="M407 429H210V312"/><path d="M873 429H1073V312"/>
+<path d="M258 552V514" stroke-dasharray="7 5"/>
+</g>
+<path d="M730 146V355" stroke="#fbfdff" stroke-width="13"/>
+<path d="M730 131V372" stroke="#49677c" stroke-width="2.5" marker-end="url(#archTip)"/>
+<g font-family="DejaVu Sans, Arial, sans-serif" fill="#182c3d" text-anchor="middle" font-size="26">
+<text x="210" y="97" >Генератор данных</text>
+<text x="732" y="97" font-weight="bold">Консольный интерфейс</text>
+<text x="210" y="278" >Множество</text>
+<text x="1073" y="278" >АВЛ-дерево</text>
+<text x="640" y="412" font-size="22" font-weight="bold">Исследование производительности</text>
+<text x="640" y="456" font-size="22">Замеры → Таблица → Графики</text>
+<text x="256" y="602" >Модульное тестирование</text>
+<g font-size="22" fill="#49677c">
+<text x="451" y="69">запрашивает</text>
+<text x="450" y="118">значения</text>
+<text x="379" y="164">вызывает операции</text>
+<text x="1047" y="164">вызывает операции</text>
+<text x="535" y="253">использует для хранения</text>
+<text x="817" y="313">запускает</text>
+<text x="817" y="340">замеры</text>
+<text x="310" y="384">измеряет</text>
+<text x="310" y="412">операции</text>
+<text x="973" y="384">измеряет</text>
+<text x="973" y="412">операции</text>
+<text x="843" y="585">Проверяет компоненты независимо от запуска</text>
+<text x="843" y="614">программы пользователем.</text>
+<text x="640" y="682" font-size="24" font-style="italic">Рисунок 2. Связи компонентов системы</text></g></g></svg>
+
