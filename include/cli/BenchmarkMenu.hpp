@@ -2,7 +2,7 @@
 
 #include "cli/ConsoleInput.hpp"
 #include "cli/ConsoleOutput.hpp"
-#include <vector>
+#include <vector>        // Размеры выборок
 
 class BenchmarkMenu {
     struct Settings {

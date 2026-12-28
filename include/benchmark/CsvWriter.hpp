@@ -1,8 +1,8 @@
 #pragma once
 
 #include "benchmark/BenchmarkResult.hpp"
-#include <filesystem>
-#include <vector>
+#include <filesystem>    // Путь к файлу результатов
+#include <vector>        // Список результатов замеров
 
 class CsvWriter {
 public:

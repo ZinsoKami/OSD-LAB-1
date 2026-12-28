@@ -1,7 +1,7 @@
 #pragma once
 
-#include <random>
-#include <string>
+#include <random>        // Генератор случайных чисел
+#include <string>        // Хранение и обработка строк
 #include "Student.hpp"
 
 class DataGenerator {

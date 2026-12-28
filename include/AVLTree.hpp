@@ -1,14 +1,14 @@
 #pragma once
 
-#include <algorithm>
-#include <cmath>
-#include <cstddef>
-#include <sstream>
-#include <stdexcept>
-#include <string>
-#include <string_view>
-#include <type_traits>
-#include <utility>
+#include <algorithm>     // Максимум высот ветвей
+#include <cmath>         // Проверка NaN и модуля баланса
+#include <cstddef>       // Размеры и счётчики (size_t)
+#include <sstream>       // Запись и чтение дерева
+#include <stdexcept>     // Исключения при ошибках
+#include <string>        // Хранение и обработка строк
+#include <string_view>   // Порядок обхода без копирования
+#include <type_traits>   // Выбор обработки по типу
+#include <utility>       // Перемещение и обмен деревьев
 
 template<typename T>
 class AVLTree {

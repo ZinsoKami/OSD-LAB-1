@@ -1,7 +1,7 @@
 #include "benchmark/SetBenchmark.hpp"
-#include <cmath>
-#include <limits>
-#include <stdexcept>
+#include <cmath>         // Проверка конечности чисел
+#include <limits>        // Границы числовых типов
+#include <stdexcept>     // Сигнал об ошибке теста
 
 #define CHECK(expr) do { if (!(expr)) throw std::runtime_error(#expr); } while (false)
 

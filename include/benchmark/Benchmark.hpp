@@ -1,7 +1,7 @@
 #pragma once
 
-#include <chrono>
-#include <vector>
+#include <chrono>        // Измерение времени операций
+#include <vector>        // Времена повторных замеров
 
 class Benchmark {
 public:

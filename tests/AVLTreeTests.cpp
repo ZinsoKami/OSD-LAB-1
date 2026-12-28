@@ -1,10 +1,10 @@
 #include "TreePrinter.hpp"
-#include <iostream>
-#include <limits>
-#include <random>
-#include <set>
-#include <sstream>
-#include <vector>
+#include <iostream>      // Консольный ввод и вывод
+#include <limits>        // Границы числовых типов
+#include <random>        // Генератор случайных чисел
+#include <set>           // Эталон для проверки AVL-дерева
+#include <sstream>       // Ввод и вывод через строки
+#include <vector>        // Хранение последовательности значений
 
 using Tree = AVLTree<int>;
 

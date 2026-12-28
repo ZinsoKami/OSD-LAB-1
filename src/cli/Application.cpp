@@ -2,7 +2,7 @@
 #include "cli/SetMenu.hpp"
 #include "cli/Application.hpp"
 
-#include <string>
+#include <string>        // Хранение и обработка строк
 
 Application::Application(std::istream& in, std::ostream& out)
     : input(in, out), screen(out) {}

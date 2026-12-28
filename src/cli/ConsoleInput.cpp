@@ -1,10 +1,10 @@
 #include "cli/ConsoleInput.hpp"
 
-#include <cmath>
-#include <iostream>
-#include <sstream>
-#include <stdexcept>
-#include <type_traits>
+#include <cmath>         // Проверка конечности чисел
+#include <iostream>      // Консольный ввод и вывод
+#include <sstream>       // Разбор введённой строки
+#include <stdexcept>     // Исключения при ошибках
+#include <type_traits>   // Проверка беззнакового типа
 
 ConsoleInput::ConsoleInput() : ConsoleInput(std::cin, std::cout) {}
 

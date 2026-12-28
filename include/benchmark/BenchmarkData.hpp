@@ -1,7 +1,7 @@
 #pragma once
 
-#include <cstddef>
-#include <vector>
+#include <cstddef>       // Размеры и счётчики (size_t)
+#include <vector>        // Хранение последовательности значений
 
 class BenchmarkData {
 public:

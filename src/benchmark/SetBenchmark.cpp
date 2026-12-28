@@ -3,8 +3,8 @@
 #include "benchmark/BenchmarkData.hpp"
 #include "Set.hpp"
 
-#include <limits>
-#include <stdexcept>
+#include <limits>        // Границы числовых типов
+#include <stdexcept>     // Исключения при ошибках
 
 namespace {
 using IntSet = Set<int>;

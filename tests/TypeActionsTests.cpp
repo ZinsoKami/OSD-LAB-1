@@ -1,6 +1,6 @@
 #include "cli/TypeActions.hpp"
-#include <sstream>
-#include <stdexcept>
+#include <sstream>       // Ввод и вывод через строки
+#include <stdexcept>     // Сигнал об ошибке теста
 
 #define CHECK(expr) do { if (!(expr)) throw std::runtime_error(#expr); } while (false)
 

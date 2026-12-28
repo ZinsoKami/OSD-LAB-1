@@ -1,7 +1,7 @@
 #include "cli/TypeActions.hpp"
 
-#include <limits>
-#include <stdexcept>
+#include <limits>        // Границы числовых типов
+#include <stdexcept>     // Исключения при ошибках
 
 int TypeActions<int>::readValue(ConsoleInput& input, ConsoleOutput&) {
     return input.readInt("Целое число > ");

@@ -3,10 +3,10 @@
 #include "benchmark/BenchmarkData.hpp"
 #include "AVLTree.hpp"
 
-#include <algorithm>
-#include <limits>
-#include <optional>
-#include <stdexcept>
+#include <algorithm>     // Ограничение числа запросов
+#include <limits>        // Границы числовых типов
+#include <optional>      // Создание копии внутри замера
+#include <stdexcept>     // Исключения при ошибках
 
 namespace {
 using Order = BenchmarkData::Order;

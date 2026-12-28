@@ -1,8 +1,8 @@
 #pragma once
 
-#include <exception>
-#include <iosfwd>
-#include <string>
+#include <exception>     // Исключение при завершении ввода
+#include <iosfwd>        // Объявления потоков
+#include <string>        // Хранение и обработка строк
 
 class ConsoleInput {
 private:

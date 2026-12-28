@@ -1,7 +1,7 @@
 #include "cli/ConsoleInput.hpp"
-#include <limits>
-#include <sstream>
-#include <stdexcept>
+#include <limits>        // Границы числовых типов
+#include <sstream>       // Ввод и вывод через строки
+#include <stdexcept>     // Сигнал об ошибке теста
 
 #define CHECK(expr) do { if (!(expr)) throw std::runtime_error(#expr); } while (false)
 

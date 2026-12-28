@@ -2,10 +2,10 @@
 #include "Set.hpp"
 #include "TreePrinter.hpp"
 #include "cli/TypeActions.hpp"
-#include <cmath>
-#include <iostream>
-#include <limits>
-#include <type_traits>
+#include <cmath>         // Вычисление модуля числа
+#include <iostream>      // Вывод меню и результатов
+#include <limits>        // Границы числовых типов
+#include <type_traits>   // Выбор обработки по типу
 
 // Общие команды двух меню. Коллекции живут до выхода из выбранного типа.
 template <class T, class Collection> class CollectionMenu {

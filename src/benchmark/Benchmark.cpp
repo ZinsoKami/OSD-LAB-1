@@ -1,8 +1,8 @@
 #include "benchmark/Benchmark.hpp"
 
-#include <algorithm>
-#include <cmath>
-#include <stdexcept>
+#include <algorithm>     // Сортировка для поиска медианы
+#include <cmath>         // Проверка конечности чисел
+#include <stdexcept>     // Исключения при ошибках
 
 double Benchmark::median(std::vector<double> times) {
     if (times.empty()) {

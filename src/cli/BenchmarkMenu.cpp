@@ -3,9 +3,9 @@
 #include "benchmark/SetBenchmark.hpp"
 #include "benchmark/TreeBenchmark.hpp"
 
-#include <filesystem>
-#include <ostream>
-#include <string>
+#include <filesystem>    // Путь к файлу результатов
+#include <ostream>       // Вывод в поток
+#include <string>        // Хранение и обработка строк
 
 BenchmarkMenu::BenchmarkMenu(ConsoleInput& input, ConsoleOutput& screen)
     : input(input), screen(screen) {}

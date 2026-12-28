@@ -1,11 +1,11 @@
 #include "cli/ConsoleOutput.hpp"
 
-#include <algorithm>
-#include <cstdlib>
-#include <iostream>
-#include <string>
+#include <algorithm>     // Расчёт ширины заголовка
+#include <cstdlib>       // Чтение TERM и NO_COLOR
+#include <iostream>      // Стандартный поток вывода
+#include <string>        // Хранение и обработка строк
 #ifdef __unix__
-#include <unistd.h>
+#include <unistd.h>      // Проверка вывода в терминал
 #endif
 
 namespace {

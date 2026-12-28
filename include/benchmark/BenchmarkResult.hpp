@@ -1,8 +1,8 @@
 #pragma once
 
-#include <cstddef>
-#include <optional>
-#include <string>
+#include <cstddef>       // Размеры и счётчики (size_t)
+#include <optional>      // Необязательная высота дерева
+#include <string>        // Хранение и обработка строк
 
 struct BenchmarkResult {
     std::string container;

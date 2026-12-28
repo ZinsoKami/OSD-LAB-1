@@ -1,8 +1,8 @@
 #include "DataGenerator.hpp"
 
-#include <cmath>
-#include <limits>
-#include <stdexcept>
+#include <cmath>         // Проверка и уточнение границ
+#include <limits>        // Границы числовых типов
+#include <stdexcept>     // Исключения при ошибках
 
 DataGenerator::DataGenerator(unsigned int seed) : engine(seed) {}
 

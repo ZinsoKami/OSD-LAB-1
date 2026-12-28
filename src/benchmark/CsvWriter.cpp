@@ -1,11 +1,11 @@
 #include "benchmark/CsvWriter.hpp"
 
-#include <cmath>
-#include <fstream>
-#include <iomanip>
-#include <limits>
-#include <locale>
-#include <stdexcept>
+#include <cmath>         // Проверка конечности чисел
+#include <fstream>       // Запись CSV
+#include <iomanip>       // Точность чисел в CSV
+#include <limits>        // Границы числовых типов
+#include <locale>        // Десятичная точка в CSV
+#include <stdexcept>     // Исключения при ошибках
 
 namespace {
 void writeField(std::ostream& out, const std::string& text) {

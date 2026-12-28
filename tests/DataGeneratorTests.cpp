@@ -1,8 +1,8 @@
 #include "DataGenerator.hpp"
 
-#include <cmath>
-#include <limits>
-#include <stdexcept>
+#include <cmath>         // Соседнее представимое число
+#include <limits>        // Границы числовых типов
+#include <stdexcept>     // Сигнал об ошибке теста
 
 #define CHECK(expr) do { if (!(expr)) throw std::runtime_error(#expr); } while (false)
 

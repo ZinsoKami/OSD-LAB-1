@@ -1,8 +1,8 @@
 #include "benchmark/Benchmark.hpp"
 
-#include <limits>
-#include <stdexcept>
-#include <thread>
+#include <limits>        // Границы числовых типов
+#include <stdexcept>     // Сигнал об ошибке теста
+#include <thread>        // Пауза для проверки таймера
 
 #define CHECK(expr) do { if (!(expr)) throw std::runtime_error(#expr); } while (false)
 

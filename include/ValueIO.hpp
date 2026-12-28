@@ -1,11 +1,11 @@
 #pragma once
 
-#include <cmath>
-#include <sstream>
-#include <stdexcept>
-#include <string>
-#include <string_view>
-#include <type_traits>
+#include <cmath>         // Чтение бесконечности (INFINITY)
+#include <sstream>       // Запись и разбор значений
+#include <stdexcept>     // Исключения при ошибках
+#include <string>        // Хранение и обработка строк
+#include <string_view>   // Текст и разделители без копирования
+#include <type_traits>   // Выбор формата по типу значения
 
 namespace ValueIO {
 

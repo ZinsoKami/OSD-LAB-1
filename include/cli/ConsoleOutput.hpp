@@ -1,7 +1,7 @@
 #pragma once
 
-#include <iosfwd>
-#include <string_view>
+#include <iosfwd>        // Объявления потоков
+#include <string_view>   // Чтение текста без копирования
 
 class ConsoleOutput {
 private:

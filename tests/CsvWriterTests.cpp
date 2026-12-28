@@ -1,9 +1,9 @@
 #include "benchmark/CsvWriter.hpp"
 
-#include <fstream>
-#include <iterator>
-#include <limits>
-#include <stdexcept>
+#include <fstream>       // Чтение CSV для проверки
+#include <iterator>      // Чтение файла целиком
+#include <limits>        // Границы числовых типов
+#include <stdexcept>     // Сигнал об ошибке теста
 
 #define CHECK(expr) do { if (!(expr)) throw std::runtime_error(#expr); } while (false)
 

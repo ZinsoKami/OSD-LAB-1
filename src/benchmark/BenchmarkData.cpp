@@ -1,11 +1,11 @@
 #include "benchmark/BenchmarkData.hpp"
 
-#include <algorithm>
-#include <iterator>
-#include <limits>
-#include <numeric>
-#include <random>
-#include <stdexcept>
+#include <algorithm>     // Перемешивание и выборка ключей
+#include <iterator>      // Добавление ключей в выборку
+#include <limits>        // Границы числовых типов
+#include <numeric>       // Последовательные ключи (iota)
+#include <random>        // Генератор случайных чисел
+#include <stdexcept>     // Исключения при ошибках
 
 std::vector<int> BenchmarkData::sequence(std::size_t size, Order order,
                                          unsigned int seed, std::size_t offset) {

@@ -1,8 +1,8 @@
 #include "benchmark/BenchmarkData.hpp"
 
-#include <algorithm>
-#include <limits>
-#include <stdexcept>
+#include <algorithm>     // Проверка порядка и состава ключей
+#include <limits>        // Границы числовых типов
+#include <stdexcept>     // Сигнал об ошибке теста
 
 #define CHECK(expr) do { if (!(expr)) throw std::runtime_error(#expr); } while (false)
 

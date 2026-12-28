@@ -1,9 +1,9 @@
 #include "TreePrinter.hpp"
-#include <sstream>
+#include <sstream>       // Ввод и вывод через строки
 #include "Student.hpp"
 #include "Set.hpp"
-#include <stdexcept>
-#include <vector>
+#include <stdexcept>     // Сигнал об ошибке теста
+#include <vector>        // Хранение последовательности значений
 
 #define CHECK(expr) do { if (!(expr)) throw std::runtime_error(#expr); } while (false)
 

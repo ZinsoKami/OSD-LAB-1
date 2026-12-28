@@ -1,7 +1,7 @@
 #pragma once
 
-#include <iosfwd>
-#include <string>
+#include <iosfwd>        // Объявления потоков
+#include <string>        // Хранение и обработка строк
 
 class Student {
 private:

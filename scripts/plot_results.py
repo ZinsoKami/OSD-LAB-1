@@ -1,13 +1,13 @@
 """Графики ЛР-1. Без аргументов читаем results/results.csv относительно проекта."""
-import argparse
-import csv
-import math
-from pathlib import Path
+import argparse  # Параметры запуска
+import csv  # Чтение таблицы результатов
+import math  # Проверка времени и расчёт высоты
+from pathlib import Path  # Пути к файлам
 
-import matplotlib
+import matplotlib  # Выбор режима отрисовки
 matplotlib.use("Agg")  # Сохранение PNG работает и без графической среды WSL.
-import matplotlib.pyplot as plt
-from matplotlib.ticker import FuncFormatter, MaxNLocator
+import matplotlib.pyplot as plt  # Построение и сохранение графиков
+from matplotlib.ticker import FuncFormatter, MaxNLocator  # Формат и число делений осей
 
 ROOT = Path(__file__).resolve().parents[1]
 COLORS = ["#086B72", "#CF551F", "#5D49AD", "#956209"]

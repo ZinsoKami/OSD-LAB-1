@@ -1,8 +1,8 @@
 #include "cli/Application.hpp"
 
-#include <sstream>
-#include <stdexcept>
-#include <string>
+#include <sstream>       // Ввод и вывод через строки
+#include <stdexcept>     // Сигнал об ошибке теста
+#include <string>        // Хранение и обработка строк
 
 #define CHECK(expr) do { if (!(expr)) throw std::runtime_error(#expr); } while (false)
 

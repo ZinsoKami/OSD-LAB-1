@@ -1,7 +1,7 @@
 #pragma once
 
 #include "benchmark/BenchmarkResult.hpp"
-#include <vector>
+#include <vector>        // Список результатов замеров
 
 class TreeBenchmark {
 public:

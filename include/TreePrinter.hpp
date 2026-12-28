@@ -1,8 +1,8 @@
 #pragma once
 
-#include <ostream>
-#include <string>
-#include <vector>
+#include <ostream>       // Вывод в поток
+#include <string>        // Хранение и обработка строк
+#include <vector>        // Данные для отрисовки дерева
 #include "AVLTree.hpp"
 
 // Корень сверху. Метки L и R различают ветви даже у узла с одним потомком.

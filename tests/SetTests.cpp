@@ -1,7 +1,7 @@
 #include "Set.hpp"
-#include <stdexcept>
-#include <utility>
-#include <string>
+#include <stdexcept>     // Сигнал об ошибке теста
+#include <utility>       // Перемещение значений
+#include <string>        // Хранение и обработка строк
 
 #define CHECK(expr) do { if (!(expr)) throw std::runtime_error(#expr); } while (false)
 

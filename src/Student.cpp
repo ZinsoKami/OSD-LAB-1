@@ -1,10 +1,10 @@
 #include "Student.hpp"
 
-#include <charconv>
-#include <istream>
-#include <ostream>
-#include <sstream>
-#include <stdexcept>
+#include <charconv>      // Разбор идентификатора студента
+#include <istream>       // Чтение записи студента
+#include <ostream>       // Вывод в поток
+#include <sstream>       // Разбор полей записи
+#include <stdexcept>     // Исключения при ошибках
 
 Student::Student(unsigned int id, const std::string& lastName,
                  const std::string& firstName, const std::string& middleName,

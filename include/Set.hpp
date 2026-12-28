@@ -1,8 +1,8 @@
 #pragma once
 
-#include <cstddef>
-#include <string>
-#include <utility>
+#include <cstddef>       // Размеры и счётчики (size_t)
+#include <string>        // Хранение и обработка строк
+#include <utility>       // Перемещение значений
 #include "AVLTree.hpp"
 
 template<typename T>
